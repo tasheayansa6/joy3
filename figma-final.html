@@ -52,16 +52,22 @@
       flex-direction: column;
       overflow: visible;
       align-items: center;
-      gap: 40px;
-      padding: 24px 0 48px;
+      gap: 56px;
+      padding: 32px 0 64px;
     }
     body.export .intro,
     body.export .sec,
     body.export .foot,
     body.export .label { display: none; }
     body.export .wrap { max-width: none; }
-    body.export { background: #0a0a0a; padding: 40px 24px; }
-    .frame { flex: 0 0 auto; }
+    body.export { background: #0a0a0a; padding: 48px 32px 80px; overflow: visible; }
+    body.export .phone,
+    body.export .slide,
+    body.export .cover {
+      box-shadow: 0 28px 70px rgba(0,0,0,.55);
+    }
+    body.export .frame { overflow: visible; }
+    .frame { flex: 0 0 auto; overflow: visible; }
     .label {
       font-size: 11px; font-weight: 700; letter-spacing: .08em;
       text-transform: uppercase; color: #777; margin: 0 0 10px 4px;
@@ -69,7 +75,7 @@
 
     /* Phone — Clarity white base + orange accent (merged best) */
     .phone {
-      width: 320px; height: 692px; border-radius: 36px;
+      width: 320px; height: 720px; border-radius: 36px;
       border: 7px solid #0a0a0a; background: #fff; color: var(--ink);
       overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.5);
     }
@@ -79,7 +85,7 @@
       padding: 0 18px 6px; font-size: 11px; font-weight: 700; background: inherit;
     }
     .screen { height: calc(100% - 36px); display: flex; flex-direction: column; }
-    .pad { padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .pad { padding: 16px 18px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; }
     .mark {
       width: 24px; height: 24px; border-radius: 7px; background: var(--didi); color: #fff;
       font-size: 12px; font-weight: 800; display: grid; place-items: center;
@@ -128,8 +134,10 @@
       box-shadow: 0 0 0 9px rgba(255,127,65,.22);
     }
     .sheet {
-      background: #fff; border-radius: 22px 22px 0 0; padding: 16px;
+      background: #fff; border-radius: 22px 22px 0 0;
+      padding: 18px 16px 24px;
       box-shadow: 0 -10px 28px rgba(0,0,0,.08);
+      flex-shrink: 0;
     }
     .field {
       background: var(--band); border-radius: 12px; padding: 12px;
@@ -215,7 +223,7 @@
       position: absolute; width: 380px; aspect-ratio: 1; border-radius: 50%;
       border: 1px solid rgba(26,25,25,.12);
     }
-    .slide .phone { width: 250px; height: 540px; z-index: 1; }
+    .slide .phone { width: 250px; height: 560px; z-index: 1; }
 
     .cover {
       width: 1200px; height: 675px; border-radius: 20px; border: 6px solid #0a0a0a;
@@ -265,6 +273,7 @@
         <span>Merged A+B+C</span>
         <span>#FF7F41</span>
         <span>Passenger · Driver · Features</span>
+        <span><a href="?export=1" style="color:inherit;text-decoration:none">Full screenshot mode</a></span>
       </div>
     </div>
 
