@@ -360,8 +360,14 @@
     .kpi {
       background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px;
     }
-    .kpi .tiny { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
-    .kpi b { font-size: 20px; display: block; margin-top: 4px; font-weight: 800; letter-spacing: -0.03em; }
+    .kpi-l {
+      display: block; font-size: 10px; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; letter-spacing: .03em; line-height: 1.2;
+    }
+    .kpi-v {
+      display: block; font-size: 20px; font-weight: 800; letter-spacing: -0.03em;
+      line-height: 1.2; margin-top: 6px; color: var(--ink);
+    }
     .desktop table {
       width: 100%; border-collapse: collapse; background: #fff;
       border-radius: 12px; overflow: hidden; font-size: 12px;
@@ -808,10 +814,10 @@
             </div>
             <div class="content">
               <div class="kpis">
-                <div class="kpi"><span class="tiny">Rides today</span><b>3,482</b></div>
-                <div class="kpi"><span class="tiny">GMV (ETB)</span><b>1.12M</b></div>
-                <div class="kpi"><span class="tiny">Cancel rate</span><b>6.4%</b></div>
-                <div class="kpi"><span class="tiny">SOS open</span><b>2</b></div>
+                <div class="kpi"><span class="kpi-l">Rides today</span><span class="kpi-v">3,482</span></div>
+                <div class="kpi"><span class="kpi-l">GMV (ETB)</span><span class="kpi-v">1.12M</span></div>
+                <div class="kpi"><span class="kpi-l">Cancel rate</span><span class="kpi-v">6.4%</span></div>
+                <div class="kpi"><span class="kpi-l">SOS open</span><span class="kpi-v">2</span></div>
               </div>
               <table>
                 <thead><tr><th>Ride</th><th>Rider</th><th>Driver</th><th>Route</th><th>Fare</th><th>Status</th></tr></thead>
@@ -845,10 +851,10 @@
             </div>
             <div class="content">
               <div class="kpis">
-                <div class="kpi"><span class="tiny">Active</span><b>1,248</b></div>
-                <div class="kpi"><span class="tiny">Online</span><b>412</b></div>
-                <div class="kpi"><span class="tiny">Pending KYC</span><b>14</b></div>
-                <div class="kpi"><span class="tiny">Avg rating</span><b>4.92</b></div>
+                <div class="kpi"><span class="kpi-l">Active</span><span class="kpi-v">1,248</span></div>
+                <div class="kpi"><span class="kpi-l">Online</span><span class="kpi-v">412</span></div>
+                <div class="kpi"><span class="kpi-l">Pending KYC</span><span class="kpi-v">14</span></div>
+                <div class="kpi"><span class="kpi-l">Avg rating</span><span class="kpi-v">4.92</span></div>
               </div>
               <table>
                 <thead><tr><th>Driver</th><th>Vehicle</th><th>City</th><th>Docs</th><th>Action</th></tr></thead>
@@ -880,10 +886,10 @@
             </div>
             <div class="content">
               <div class="kpis">
-                <div class="kpi"><span class="tiny">Live SOS</span><b>2</b></div>
-                <div class="kpi"><span class="tiny">112 called</span><b>1</b></div>
-                <div class="kpi"><span class="tiny">Trip shares</span><b>86</b></div>
-                <div class="kpi"><span class="tiny">Avg response</span><b>48s</b></div>
+                <div class="kpi"><span class="kpi-l">Live SOS</span><span class="kpi-v">2</span></div>
+                <div class="kpi"><span class="kpi-l">112 called</span><span class="kpi-v">1</span></div>
+                <div class="kpi"><span class="kpi-l">Trip shares</span><span class="kpi-v">86</span></div>
+                <div class="kpi"><span class="kpi-l">Avg response</span><span class="kpi-v">48s</span></div>
               </div>
               <table>
                 <thead><tr><th>Case</th><th>Ride</th><th>Who</th><th>Type</th><th>Status</th></tr></thead>
