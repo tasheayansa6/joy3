@@ -1,15 +1,19 @@
 Hi,
 
-Joy Ride design update (boss review):
+Joy Ride design — Driver + Admin finished for review:
 
-• Passenger mobile app — Sign up / Sign in forms, home, rides, wallet
-• Driver mobile app (separate) — Sign up / Sign in, earnings
-• Admin web dashboard — live rides, driver KYC, safety/SOS
+• Passenger app — Sign up / Sign in, rides, wallet
+• Driver app (separate) — Sign up / Sign in, Online, Accept job, Earnings, KYC
+• Admin web — Dashboard, Drivers KYC, Safety SOS, Payments (TeleBirr / CBE)
 
-Website: https://tasheayansa6.github.io/joy3/
+Pages:
+https://tasheayansa6.github.io/joy3/driver
+https://tasheayansa6.github.io/joy3/admin
+https://tasheayansa6.github.io/joy3/
+
 Figma board: https://tasheayansa6.github.io/joy3/figma-final.html
-Screenshots pack: https://tasheayansa6.github.io/joy3/media/features/boss/
+Boss screenshots: https://tasheayansa6.github.io/joy3/media/features/boss/
 
-Brand: orange #FF7F41 only (no purple/pink).
+Brand: orange #FF7F41 only.
 
 Thanks
