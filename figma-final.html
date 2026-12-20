@@ -44,9 +44,23 @@
     .sec h2 { font-size: 18px; font-weight: 800; }
     .sec p { color: #888; font-size: 13px; margin-top: 4px; }
     .board {
-      display: flex; gap: 24px; overflow-x: auto;
+      display: flex; gap: 28px; overflow-x: auto;
       padding: 14px 2px 36px; align-items: flex-start;
     }
+    /* Full-frame export: stack every frame so screenshots are never cropped */
+    body.export .board {
+      flex-direction: column;
+      overflow: visible;
+      align-items: center;
+      gap: 40px;
+      padding: 24px 0 48px;
+    }
+    body.export .intro,
+    body.export .sec,
+    body.export .foot,
+    body.export .label { display: none; }
+    body.export .wrap { max-width: none; }
+    body.export { background: #0a0a0a; padding: 40px 24px; }
     .frame { flex: 0 0 auto; }
     .label {
       font-size: 11px; font-weight: 700; letter-spacing: .08em;
@@ -234,6 +248,12 @@
   </style>
 </head>
 <body>
+  <script>
+    if (new URLSearchParams(location.search).has('export')) {
+      document.documentElement.classList.add('export')
+      document.body.classList.add('export')
+    }
+  </script>
   <div class="wrap">
     <div class="intro">
       <h1>Joy Ride joy3 · Final Figma design</h1>
