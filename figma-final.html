@@ -133,6 +133,32 @@
       text-align: center; font-size: 12px; color: var(--soft); line-height: 1.4;
     }
     .auth-note strong { color: var(--didi); font-weight: 800; }
+    .form { display: flex; flex-direction: column; gap: 10px; flex-shrink: 0; }
+    .flabel {
+      display: block; font-size: 11px; font-weight: 700; color: var(--muted);
+      margin: 0 0 5px 2px; line-height: 1.2;
+    }
+    .phone.dark .flabel { color: #adadad; }
+    .finput {
+      background: var(--band); border-radius: 12px; padding: 12px 14px;
+      font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.3;
+      border: 1px solid var(--line);
+    }
+    .finput.ph { color: var(--muted); font-weight: 500; }
+    .phone.dark .finput {
+      background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.12); color: #fff;
+    }
+    .phone.dark .finput.ph { color: #858585; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .link-row {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: var(--soft); margin-top: 2px;
+    }
+    .link-row strong { color: var(--didi); font-weight: 800; }
+    .back {
+      font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 2px;
+    }
+    .phone.dark .back { color: #adadad; }
     .spacer { flex: 1; min-height: 8px; }
     .accent { height: 3px; width: 36px; border-radius: 999px; background: var(--didi); flex-shrink: 0; }
     .hero {
@@ -473,6 +499,73 @@
       </div>
 
       <div class="frame">
+        <div class="label">P07 · Sign up form</div>
+        <div class="phone" id="p07">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div class="screen pad">
+            <div class="back">← Back</div>
+            <div class="logo"><span class="mark">J</span> joy ride</div>
+            <div class="accent"></div>
+            <div class="h">Sign up</div>
+            <p class="sub">Create your passenger account for Addis Ababa.</p>
+            <div class="form">
+              <div>
+                <span class="flabel">Full name</span>
+                <div class="finput ph">Your name</div>
+              </div>
+              <div>
+                <span class="flabel">Phone</span>
+                <div class="finput"><b>+251</b> · 9XX XXX XXX</div>
+              </div>
+              <div>
+                <span class="flabel">Password</span>
+                <div class="finput ph">Create password</div>
+              </div>
+              <div>
+                <span class="flabel">Confirm password</span>
+                <div class="finput ph">Repeat password</div>
+              </div>
+            </div>
+            <div class="spacer"></div>
+            <div class="btn-stack">
+              <div class="btn">Create account</div>
+              <div class="btn ghost">Already have an account? Sign in</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="frame">
+        <div class="label">P08 · Sign in form</div>
+        <div class="phone" id="p08">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div class="screen pad">
+            <div class="back">← Back</div>
+            <div class="logo"><span class="mark">J</span> joy ride</div>
+            <div class="accent"></div>
+            <div class="h">Sign in</div>
+            <p class="sub">Welcome back. Book rides with TeleBirr &amp; CBE Birr.</p>
+            <div class="form">
+              <div>
+                <span class="flabel">Phone</span>
+                <div class="finput"><b>+251</b> · 9XX XXX XXX</div>
+              </div>
+              <div>
+                <span class="flabel">Password</span>
+                <div class="finput ph">Enter password</div>
+              </div>
+              <div class="link-row"><span>Forgot password?</span><strong>Reset</strong></div>
+            </div>
+            <div class="spacer"></div>
+            <div class="btn-stack">
+              <div class="btn">Sign in</div>
+              <div class="btn ghost">New here? Sign up</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="frame">
         <div class="label">P02 · Home</div>
         <div class="phone" id="p02">
           <div class="status"><span>9:41</span><span>●●●</span></div>
@@ -585,22 +678,23 @@
       </div>
 
       <div class="frame">
-        <div class="label">P06 · Account · Sign in</div>
+        <div class="label">P06 · Account</div>
         <div class="phone" id="p06">
           <div class="status"><span>9:41</span><span>●●●</span></div>
           <div class="screen pad">
             <div class="logo"><span class="mark">J</span> joy ride</div>
             <div class="accent"></div>
             <div class="h">Account</div>
-            <p class="sub">Sign in to book rides, save places, and pay with TeleBirr.</p>
-            <div class="field"><b>Phone · +251 …</b></div>
-            <div class="field">Password</div>
+            <p class="sub">Manage profile, payments, and safety settings.</p>
+            <div class="panel">
+              <div class="list-item"><span>Profile</span><span class="badge">Edit</span></div>
+              <div class="list-item"><span>Saved places</span><span class="badge">3</span></div>
+              <div class="list-item"><span>Language</span><span class="badge">EN</span></div>
+            </div>
             <div class="spacer"></div>
             <div class="btn-stack">
-              <div class="btn">Sign in</div>
-              <div class="btn ghost">Sign up</div>
+              <div class="btn ghost">Sign out</div>
             </div>
-            <p class="auth-note">Need an account? <strong>Sign up</strong></p>
           </div>
           <div class="tabbar">
             <div class="tab"><span class="ico">⌂</span>Home</div>
@@ -631,6 +725,74 @@
           </div>
         </div>
       </div>
+
+      <div class="frame">
+        <div class="label">D03 · Sign up form</div>
+        <div class="phone dark" id="d03">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div class="screen pad">
+            <div class="back">← Back</div>
+            <div class="logo"><span class="mark">J</span> DRIVER</div>
+            <div class="accent"></div>
+            <div class="h">Sign up</div>
+            <p class="sub">Apply to drive · license &amp; insurance required.</p>
+            <div class="form">
+              <div>
+                <span class="flabel">Full name</span>
+                <div class="finput ph">Your name</div>
+              </div>
+              <div>
+                <span class="flabel">Phone</span>
+                <div class="finput"><b style="color:#fff">+251</b> · 9XX XXX XXX</div>
+              </div>
+              <div>
+                <span class="flabel">Vehicle plate</span>
+                <div class="finput ph">AA-XXXX</div>
+              </div>
+              <div>
+                <span class="flabel">Password</span>
+                <div class="finput ph">Create password</div>
+              </div>
+            </div>
+            <div class="spacer"></div>
+            <div class="btn-stack">
+              <div class="btn">Create driver account</div>
+              <div class="btn ghost">Already driving? Sign in</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="frame">
+        <div class="label">D04 · Sign in form</div>
+        <div class="phone dark" id="d04">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div class="screen pad">
+            <div class="back">← Back</div>
+            <div class="logo"><span class="mark">J</span> DRIVER</div>
+            <div class="accent"></div>
+            <div class="h">Sign in</div>
+            <p class="sub">Go online and earn · cash out to TeleBirr.</p>
+            <div class="form">
+              <div>
+                <span class="flabel">Phone</span>
+                <div class="finput"><b style="color:#fff">+251</b> · 9XX XXX XXX</div>
+              </div>
+              <div>
+                <span class="flabel">Password</span>
+                <div class="finput ph">Enter password</div>
+              </div>
+              <div class="link-row"><span>Forgot password?</span><strong>Reset</strong></div>
+            </div>
+            <div class="spacer"></div>
+            <div class="btn-stack">
+              <div class="btn">Sign in</div>
+              <div class="btn ghost">New driver? Sign up</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="frame">
         <div class="label">D02 · Earnings</div>
         <div class="phone dark" id="d02">
