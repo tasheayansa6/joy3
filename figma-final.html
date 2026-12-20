@@ -326,6 +326,65 @@
 
     .foot { margin-top: 12px; color: #666; font-size: 12px; line-height: 1.5; }
     .foot a { color: var(--didi); }
+
+    /* Admin web — desktop only (not a mobile app) */
+    .desktop {
+      width: 1100px; height: 640px; border-radius: 16px; border: 6px solid #0a0a0a;
+      overflow: hidden; display: flex; background: #f4f4f4; color: var(--ink);
+      box-shadow: 0 28px 70px rgba(0,0,0,.55);
+    }
+    .side {
+      width: 200px; flex-shrink: 0; background: var(--night); color: #fff;
+      padding: 18px 12px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .side .brand {
+      font-size: 16px; font-weight: 800; margin: 0 0 14px 4px; color: #fff;
+      letter-spacing: -0.03em;
+    }
+    .side .brand em {
+      font-style: normal; font-size: 10px; font-weight: 700;
+      color: var(--didi); margin-left: 6px; letter-spacing: .08em;
+    }
+    .navi {
+      padding: 9px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; color: #adadad;
+    }
+    .navi.on { background: var(--didi); color: #fff; }
+    .main { flex: 1; min-width: 0; display: flex; flex-direction: column; background: #f8f8f8; }
+    .topbar {
+      height: 56px; flex-shrink: 0; background: #fff; border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; padding: 0 20px;
+      font-size: 13px; font-weight: 700;
+    }
+    .content { padding: 16px 18px; overflow: hidden; flex: 1; }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+    .kpi {
+      background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px;
+    }
+    .kpi .tiny { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+    .kpi b { font-size: 20px; display: block; margin-top: 4px; font-weight: 800; letter-spacing: -0.03em; }
+    .desktop table {
+      width: 100%; border-collapse: collapse; background: #fff;
+      border-radius: 12px; overflow: hidden; font-size: 12px;
+      border: 1px solid var(--line);
+    }
+    .desktop th, .desktop td {
+      text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line);
+      line-height: 1.3; white-space: nowrap;
+    }
+    .desktop th {
+      font-size: 10px; text-transform: uppercase; letter-spacing: .05em;
+      color: var(--muted); background: #fafafa; font-weight: 700;
+    }
+    .desktop tr:last-child td { border-bottom: 0; }
+    .ab {
+      display: inline-block; padding: 3px 8px; border-radius: 999px;
+      font-size: 10px; font-weight: 700; line-height: 1.2;
+    }
+    .ab.ok { background: #e8f8f1; color: var(--ok); }
+    .ab.warn { background: #fff4e0; color: #b54708; }
+    .ab.bad { background: #fde8e8; color: var(--danger); }
+    .ab.info { background: #fff0e8; color: var(--deep); }
+    .dot-live { color: var(--ok); font-weight: 800; }
   </style>
 </head>
 <body>
@@ -339,13 +398,16 @@
     <div class="intro">
       <h1>Joy Ride joy3 · Final Figma design</h1>
       <p>
-        One system merged from Orbit + Clarity + Studio: white product screens for clarity,
-        orange brand accents, DiDi circle on feature slides, night cover. Ready for html.to.design / Canva.
+        Required product roles: <b style="color:#ff7f41">Passenger mobile app</b>,
+        <b style="color:#ff7f41">Driver mobile app</b> (separate), and
+        <b style="color:#ff7f41">Admin web dashboard</b>.
+        Orange brand · ready for html.to.design / Canva.
       </p>
       <div class="meta">
-        <span>Merged A+B+C</span>
+        <span>Passenger · iOS / Android</span>
+        <span>Driver · iOS / Android</span>
+        <span>Admin · Web</span>
         <span>#FF7F41</span>
-        <span>Passenger · Driver · Features</span>
         <span><a href="?export=1" style="color:inherit;text-decoration:none">Full screenshot mode</a></span>
       </div>
     </div>
@@ -360,7 +422,7 @@
             <div class="mark">J</div>
             <h2>More than<br />a journey</h2>
             <div class="rule"></div>
-            <p>Passenger · Driver · Express · Addis Ababa</p>
+            <p>Passenger app · Driver app · Admin web</p>
           </div>
         </div>
       </div>
@@ -722,8 +784,122 @@
       </div>
     </div>
 
+    <div class="sec"><h2>05 · Admin web</h2><p>Desktop operations dashboard — not a mobile app</p></div>
+    <div class="board">
+      <div class="frame">
+        <div class="label">A01 · Dashboard</div>
+        <div class="desktop" id="a01">
+          <div class="side">
+            <div class="brand">joy ride<em>ADMIN</em></div>
+            <div class="navi on">Dashboard</div>
+            <div class="navi">Live map</div>
+            <div class="navi">Rides</div>
+            <div class="navi">Drivers</div>
+            <div class="navi">Riders</div>
+            <div class="navi">Payments</div>
+            <div class="navi">Safety</div>
+            <div class="navi">Cities</div>
+            <div class="navi">Settings</div>
+          </div>
+          <div class="main">
+            <div class="topbar">
+              <b>Addis Ababa · live</b>
+              <span class="dot-live">● 412 drivers online</span>
+            </div>
+            <div class="content">
+              <div class="kpis">
+                <div class="kpi"><span class="tiny">Rides today</span><b>3,482</b></div>
+                <div class="kpi"><span class="tiny">GMV (ETB)</span><b>1.12M</b></div>
+                <div class="kpi"><span class="tiny">Cancel rate</span><b>6.4%</b></div>
+                <div class="kpi"><span class="tiny">SOS open</span><b>2</b></div>
+              </div>
+              <table>
+                <thead><tr><th>Ride</th><th>Rider</th><th>Driver</th><th>Route</th><th>Fare</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td>#88421</td><td>Selam B.</td><td>Dawit K.</td><td>Bole → Airport</td><td>ETB 265</td><td><span class="ab info">En route</span></td></tr>
+                  <tr><td>#88420</td><td>Kidus M.</td><td>Hanna T.</td><td>CMC → Mexico</td><td>ETB 210</td><td><span class="ab ok">Completed</span></td></tr>
+                  <tr><td>#88419</td><td>Meron G.</td><td>—</td><td>Piassa → Sarbet</td><td>ETB 195</td><td><span class="ab warn">Matching</span></td></tr>
+                  <tr><td>#88418</td><td>Yonas B.</td><td>Abel S.</td><td>Kazanchis → Bole</td><td>ETB 240</td><td><span class="ab bad">SOS</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="frame">
+        <div class="label">A02 · Drivers KYC</div>
+        <div class="desktop" id="a02">
+          <div class="side">
+            <div class="brand">joy ride<em>ADMIN</em></div>
+            <div class="navi">Dashboard</div>
+            <div class="navi on">Drivers</div>
+            <div class="navi">Riders</div>
+            <div class="navi">Payments</div>
+            <div class="navi">Safety</div>
+          </div>
+          <div class="main">
+            <div class="topbar">
+              <b>Driver applications</b>
+              <span class="ab warn">14 pending</span>
+            </div>
+            <div class="content">
+              <div class="kpis">
+                <div class="kpi"><span class="tiny">Active</span><b>1,248</b></div>
+                <div class="kpi"><span class="tiny">Online</span><b>412</b></div>
+                <div class="kpi"><span class="tiny">Pending KYC</span><b>14</b></div>
+                <div class="kpi"><span class="tiny">Avg rating</span><b>4.92</b></div>
+              </div>
+              <table>
+                <thead><tr><th>Driver</th><th>Vehicle</th><th>City</th><th>Docs</th><th>Action</th></tr></thead>
+                <tbody>
+                  <tr><td>Abel Tesfaye</td><td>Hyundai i10 · AA-8821</td><td>Addis</td><td><span class="ab warn">Insurance</span></td><td>Review</td></tr>
+                  <tr><td>Liya Mekonnen</td><td>Suzuki Dzire · AA-1102</td><td>Adama</td><td><span class="ab ok">Complete</span></td><td>Approve</td></tr>
+                  <tr><td>Henok Alemu</td><td>Toyota Vitz · AA-3340</td><td>Addis</td><td><span class="ab bad">License expired</span></td><td>Reject</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="frame">
+        <div class="label">A03 · Safety desk</div>
+        <div class="desktop" id="a03">
+          <div class="side">
+            <div class="brand">joy ride<em>ADMIN</em></div>
+            <div class="navi">Dashboard</div>
+            <div class="navi on">Safety</div>
+            <div class="navi">Rides</div>
+            <div class="navi">Drivers</div>
+          </div>
+          <div class="main">
+            <div class="topbar">
+              <b>Safety &amp; SOS</b>
+              <span class="ab bad">2 live</span>
+            </div>
+            <div class="content">
+              <div class="kpis">
+                <div class="kpi"><span class="tiny">Live SOS</span><b>2</b></div>
+                <div class="kpi"><span class="tiny">112 called</span><b>1</b></div>
+                <div class="kpi"><span class="tiny">Trip shares</span><b>86</b></div>
+                <div class="kpi"><span class="tiny">Avg response</span><b>48s</b></div>
+              </div>
+              <table>
+                <thead><tr><th>Case</th><th>Ride</th><th>Who</th><th>Type</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td>SOS-102</td><td>#88418</td><td>Yonas B. (rider)</td><td>Panic</td><td><span class="ab bad">Live · on call</span></td></tr>
+                  <tr><td>SOS-101</td><td>#88390</td><td>Hanna T. (driver)</td><td>Accident</td><td><span class="ab warn">Follow-up</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <p class="foot">
-      Final merged design · joy3 orange ·
+      3 roles required · Passenger mobile · Driver mobile · Admin web · joy3 orange ·
       <a href="https://tasheayansa6.github.io/joy3/figma-final.html">Live board</a> ·
       Import with html.to.design into Figma
     </p>
