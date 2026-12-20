@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Joy Ride joy3 — New Figma Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --didi: #ff7f41;
+      --deep: #f38031;
+      --hot: #ff6400;
+      --night: #1a1919;
+      --ink: #333333;
+      --soft: #666666;
+      --muted: #858585;
+      --band: #f8f8f8;
+      --line: #ececec;
+      --white: #ffffff;
+      --ok: #2f9e44;
+      --danger: #eb4755;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Manrope, system-ui, sans-serif;
+      background: #0e0e0e;
+      color: #fff;
+      padding: 40px 32px 100px;
+    }
+    .intro {
+      max-width: 1400px;
+      margin: 0 auto 40px;
+      display: grid;
+      gap: 12px;
+    }
+    .intro h1 { font-size: 32px; font-weight: 800; letter-spacing: -0.04em; }
+    .intro p { color: #aaa; font-size: 15px; line-height: 1.6; max-width: 720px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .chip {
+      border: 1px solid #333;
+      background: #1a1919;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--didi);
+    }
+    .section {
+      max-width: 1400px;
+      margin: 48px auto 14px;
+    }
+    .section h2 { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+    .section p { color: #888; font-size: 13px; margin-top: 4px; }
+
+    .row {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      gap: 28px;
+      overflow-x: auto;
+      padding: 16px 4px 40px;
+      align-items: flex-start;
+    }
+    .frame { flex: 0 0 auto; }
+    .label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #777;
+      margin: 0 0 10px 6px;
+    }
+
+    /* Color tokens strip */
+    .tokens {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .swatch {
+      width: 140px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #2a2a2a;
+      background: #151515;
+    }
+    .swatch .block { height: 72px; }
+    .swatch .meta { padding: 10px 12px; font-size: 11px; }
+    .swatch b { display: block; color: #fff; font-size: 12px; }
+    .swatch span { color: #888; }
+
+    /* Phone */
+    .phone {
+      width: 320px;
+      height: 692px;
+      border-radius: 36px;
+      border: 7px solid #0a0a0a;
+      background: var(--band);
+      color: var(--ink);
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0,0,0,.5);
+    }
+    .phone.dark { background: var(--night); color: #fff; }
+    .status {
+      height: 36px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 0 18px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      background: inherit;
+    }
+    .screen { height: calc(100% - 36px); display: flex; flex-direction: column; }
+    .pad { padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .logo {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--didi);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mark {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--didi);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+    .h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.12; }
+    .sub { font-size: 13px; color: var(--soft); line-height: 1.45; }
+    .phone.dark .sub { color: #adadad; }
+    .btn {
+      height: 48px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 800;
+      background: var(--didi);
+      color: #fff;
+    }
+    .btn.ghost {
+      background: transparent;
+      border: 1.5px solid var(--line);
+      color: var(--ink);
+    }
+    .phone.dark .btn.ghost {
+      border-color: rgba(255,255,255,.22);
+      color: #fff;
+    }
+    .btn.danger { background: var(--danger); }
+    .spacer { flex: 1; }
+    .map {
+      flex: 1;
+      position: relative;
+      background:
+        linear-gradient(#e8e4e1 1px, transparent 1px) 0 0 / 28px 28px,
+        linear-gradient(90deg, #e8e4e1 1px, transparent 1px) 0 0 / 28px 28px,
+        #f2efed;
+    }
+    .map.dark {
+      background:
+        linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px) 0 0 / 28px 28px,
+        linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px) 0 0 / 28px 28px,
+        #222;
+    }
+    .pin {
+      position: absolute;
+      left: 52%;
+      top: 40%;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--didi);
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 10px rgba(255,127,65,.22);
+    }
+    .sheet {
+      background: #fff;
+      border-radius: 22px 22px 0 0;
+      padding: 16px 16px 14px;
+      box-shadow: 0 -10px 30px rgba(0,0,0,.08);
+    }
+    .sheet.dark {
+      background: #252322;
+      box-shadow: none;
+    }
+    .field {
+      background: var(--band);
+      border-radius: 12px;
+      padding: 12px 12px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    .field b { color: var(--ink); }
+    .chips-row { display: flex; gap: 8px; margin: 10px 0; flex-wrap: wrap; }
+    .pill {
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #fff0e8;
+      color: var(--deep);
+    }
+    .pill.on { background: var(--night); color: #fff; }
+    .ride {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      margin: 8px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ride.on { border-color: var(--didi); background: #fff7f2; }
+    .ride b { display: block; font-size: 13px; }
+    .ride span { font-size: 11px; color: var(--muted); }
+    .price { color: var(--didi); font-weight: 800; font-size: 14px; }
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--didi);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .driver {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 10px 0;
+    }
+    .driver .meta b { display: block; font-size: 14px; }
+    .driver .meta span { font-size: 11px; color: var(--muted); }
+    .rating {
+      margin-left: auto;
+      background: #fff0e8;
+      color: var(--deep);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 8px;
+      border-radius: 999px;
+    }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .hero-block {
+      height: 140px;
+      border-radius: 16px;
+      background:
+        linear-gradient(160deg, rgba(26,25,25,.2), rgba(26,25,25,.65)),
+        linear-gradient(145deg, #ff7f41, #c44a18);
+      color: #fff;
+      display: flex;
+      align-items: flex-end;
+      padding: 14px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .balance { font-size: 34px; font-weight: 800; letter-spacing: -0.04em; }
+    .online {
+      align-self: flex-start;
+      background: rgba(47,158,68,.18);
+      color: #69db7c;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    /* Feature marketing slides — NEW layout (dark + circle), not old purple split */
+    .slide {
+      width: 1200px;
+      height: 675px;
+      border-radius: 20px;
+      border: 6px solid #0a0a0a;
+      overflow: hidden;
+      position: relative;
+      background: var(--night);
+      color: #fff;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      box-shadow: 0 28px 70px rgba(0,0,0,.55);
+    }
+    .slide-left {
+      padding: 56px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--didi);
+    }
+    .slide-left h3 {
+      font-size: 48px;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 1.05;
+    }
+    .slide-left p {
+      font-size: 17px;
+      line-height: 1.55;
+      color: #adadad;
+      max-width: 34ch;
+    }
+    .slide-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .slide-list li {
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .slide-list li::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: var(--didi);
+    }
+    .slide-brand {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .slide-right {
+      position: relative;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 60% 40%, rgba(255,127,65,.22), transparent 42%),
+        linear-gradient(180deg, #222 0%, #1a1919 100%);
+    }
+    .ring {
+      position: absolute;
+      width: min(420px, 78%);
+      aspect-ratio: 1;
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .slide .phone {
+      width: 250px;
+      height: 540px;
+      z-index: 1;
+    }
+
+    .cover {
+      width: 1200px;
+      height: 675px;
+      border-radius: 20px;
+      border: 6px solid #0a0a0a;
+      background:
+        radial-gradient(circle at 70% 35%, rgba(255,127,65,.35), transparent 40%),
+        linear-gradient(145deg, #1a1919, #0e0e0e 55%, #2a1a12);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover .big-ring {
+      position: absolute;
+      width: 480px;
+      aspect-ratio: 1;
+      border: 1px solid rgba(255,255,255,.5);
+      border-radius: 50%;
+    }
+    .cover-inner { position: relative; z-index: 1; padding: 40px; }
+    .cover-inner .mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      font-size: 22px;
+      margin: 0 auto 18px;
+    }
+    .cover-inner h2 {
+      font-size: 56px;
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      line-height: 1.05;
+    }
+    .cover-inner p {
+      margin-top: 14px;
+      color: #adadad;
+      font-size: 16px;
+    }
+    .cover-inner .rule {
+      width: 48px;
+      height: 2px;
+      background: rgba(255,255,255,.7);
+      margin: 18px auto;
+    }
+
+    .foot {
+      max-width: 1400px;
+      margin: 20px auto 0;
+      color: #666;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="intro">
+    <h1>Joy Ride joy3 · New Figma design</h1>
+    <p>
+      Fresh system — different from the old purple kit. Same colors as the joy3 website:
+      orange <b style="color:#ff7f41">#FF7F41</b>, deep <b style="color:#f38031">#F38031</b>, night <b>#1A1919</b>.
+      Import with <b>html.to.design</b> into Figma, or screenshot frames into Canva.
+    </p>
+    <div class="chips">
+      <span class="chip">NEW · not purple</span>
+      <span class="chip">DiDi circle motif</span>
+      <span class="chip">Passenger + Driver</span>
+      <span class="chip">Feature slides 16:9</span>
+    </div>
+  </div>
+
+  <!-- Cover -->
+  <div class="section"><h2>00 · Cover</h2><p>Brand opener for Figma page 1</p></div>
+  <div class="row">
+    <div class="frame">
+      <div class="label">Cover · joy3</div>
+      <div class="cover">
+        <div class="big-ring"></div>
+        <div class="cover-inner">
+          <div class="mark">J</div>
+          <h2>More than<br />a journey</h2>
+          <div class="rule"></div>
+          <p>Passenger · Driver · Express · Addis Ababa</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tokens -->
+  <div class="section"><h2>01 · Color tokens</h2><p>Use only these — match joy3 website</p></div>
+  <div class="row">
+    <div class="tokens">
+      <div class="swatch"><div class="block" style="background:#ff7f41"></div><div class="meta"><b>Didi</b><span>#FF7F41</span></div></div>
+      <div class="swatch"><div class="block" style="background:#f38031"></div><div class="meta"><b>Deep</b><span>#F38031</span></div></div>
+      <div class="swatch"><div class="block" style="background:#ff6400"></div><div class="meta"><b>Hot</b><span>#FF6400</span></div></div>
+      <div class="swatch"><div class="block" style="background:#1a1919"></div><div class="meta"><b>Night</b><span>#1A1919</span></div></div>
+      <div class="swatch"><div class="block" style="background:#f8f8f8"></div><div class="meta"><b>Band</b><span>#F8F8F8</span></div></div>
+      <div class="swatch"><div class="block" style="background:#ffffff;border-bottom:1px solid #eee"></div><div class="meta"><b>Surface</b><span>#FFFFFF</span></div></div>
+    </div>
+  </div>
+
+  <!-- Passenger phones -->
+  <div class="section"><h2>02 · Passenger app</h2><p>Orange CTAs · map sheets · joy3 logo mark</p></div>
+  <div class="row">
+    <div class="frame">
+      <div class="label">P01 · Welcome</div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>●●●</span></div>
+        <div class="screen pad">
+          <div class="logo"><span class="mark">J</span> joy ride</div>
+          <div class="hero-block">Passenger · Addis Ababa</div>
+          <div class="h1">Your city.<br />Your ride.</div>
+          <p class="sub">Book Express or Comfort. Pay with TeleBirr or CBE Birr.</p>
+          <div class="spacer"></div>
+          <div class="btn">Create account</div>
+          <div class="btn ghost">Sign in</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame">
+      <div class="label">P02 · Home</div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>●●●</span></div>
+        <div class="screen">
+          <div class="map"><div class="pin"></div></div>
+          <div class="sheet">
+            <div class="h1" style="font-size:22px">Where to?</div>
+            <div class="field"><b>Current · Bole</b></div>
+            <div class="field">Enter destination</div>
+            <div class="chips-row"><span class="pill on">Now</span><span class="pill">Airport</span><span class="pill">Work</span></div>
+            <div class="btn" style="opacity:.55">See ride options</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame">
+      <div class="label">P03 · Choose ride</div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>●●●</span></div>
+        <div class="screen">
+          <div class="map" style="flex:.55"><div class="pin"></div></div>
+          <div class="sheet">
+            <p class="sub">Bole → Airport · 12 min</p>
+            <div class="ride on"><div><b>Comfort</b><span>6 min · 4 seats</span></div><div class="price">ETB 265</div></div>
+            <div class="ride"><div><b>Express</b><span>Everyday</span></div><div class="price">ETB 185</div></div>
+            <div class="ride"><div><b>Taxi</b><span>City</span></div><div class="price">ETB 210</div></div>
+            <div class="btn">Confirm Comfort</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame">
+      <div class="label">P04 · Trip live</div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>●●●</span></div>
+        <div class="screen">
+          <div class="map"><div class="pin"></div></div>
+          <div class="sheet">
+            <p class="sub">Driver arriving · 3 min</p>
+            <div class="driver">
+              <div class="avatar">DK</div>
+              <div class="meta"><b>Dawit K.</b><span>Corolla · AA-4521</span></div>
+              <div class="rating">4.96</div>
+            </div>
+            <div class="grid2">
+              <div class="btn ghost">Call</div>
+              <div class="btn ghost">Share</div>
+            </div>
+            <div class="btn danger" style="margin-top:8px">SOS</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame">
+      <div class="label">P05 · Wallet</div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>●●●</span></div>
+        <div class="screen pad">
+          <div class="logo"><span class="mark">J</span> joy ride</div>
+          <div class="h1">Wallet</div>
+          <div class="balance">ETB 420</div>
+          <div class="field"><span class="sub">TeleBirr</span><br /><b>Linked</b></div>
+          <div class="field"><span class="sub">CBE Birr</span><br /><b>Linked</b></div>
+          <div class="spacer"></div>
+          <div class="btn">Add money</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Driver -->
+  <div class="section"><h2>03 · Driver app</h2><p>Night UI · lime online · orange brand</p></div>
+  <div class="row">
+    <div class="frame">
+      <div class="label">D01 · Welcome</div>
+      <div class="phone dark">
+        <div class="status"><span>9:41</span><span>●●●</span></div>
+        <div class="screen pad">
+          <div class="logo"><span class="mark">J</span> joy ride · DRIVER</div>
+          <div class="hero-block" style="background:linear-gradient(145deg,#2a2928,#1a1919 55%,#3a2a22)">Driver · Addis Ababa</div>
+          <div class="h1">Earn on your<br />schedule</div>
+          <p class="sub">Keep 100% of tips. Cash out to TeleBirr.</p>
+          <div class="spacer"></div>
+          <div class="btn">Apply to drive</div>
+        </div>
+      </div>
+    </div>
+    <div class="frame">
+      <div class="label">D02 · Online</div>
+      <div class="phone dark">
+        <div class="status"><span>9:41</span><span>●●●</span></div>
+        <div class="screen">
+          <div class="map dark"><div class="pin" style="background:#69db7c;box-shadow:0 0 0 10px rgba(105,219,124,.22)"></div></div>
+          <div class="sheet dark">
+            <div class="online">● Online</div>
+            <div class="h1" style="font-size:22px;margin-top:8px">Waiting for jobs</div>
+            <p class="sub">Bole · peak demand</p>
+            <div class="btn ghost" style="margin-top:12px">Go offline</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="frame">
+      <div class="label">D03 · Earnings</div>
+      <div class="phone dark">
+        <div class="status"><span>9:41</span><span>●●●</span></div>
+        <div class="screen pad">
+          <div class="logo"><span class="mark">J</span> DRIVER</div>
+          <div class="online">● Online</div>
+          <div class="h1">Earnings</div>
+          <div class="balance">ETB 8,640</div>
+          <p class="sub">This week · 42 trips · tips ETB 640</p>
+          <div class="field" style="background:rgba(255,255,255,.08)"><span class="sub">Cash out rail</span><br /><b style="color:#fff">TeleBirr</b></div>
+          <div class="spacer"></div>
+          <div class="btn">Cash out</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feature slides NEW -->
+  <div class="section"><h2>04 · Feature slides (boss / Figma)</h2><p>Dark night + DiDi circle — different from old purple white cards</p></div>
+  <div class="row">
+    <div class="frame">
+      <div class="label">F01 · Request</div>
+      <section class="slide" id="f01">
+        <div class="slide-left">
+          <div class="eyebrow">Passenger</div>
+          <h3>Request a ride<br />in seconds</h3>
+          <p>Map pickup, clear ETB fare, confirm — built for Addis Ababa.</p>
+          <ul class="slide-list">
+            <li>Express · Comfort · Taxi</li>
+            <li>Live map</li>
+            <li>Fare before confirm</li>
+          </ul>
+          <div class="slide-brand"><span class="mark">J</span> joy ride</div>
+        </div>
+        <div class="slide-right">
+          <div class="ring"></div>
+          <div class="phone">
+            <div class="status"><span>9:41</span><span>●●●</span></div>
+            <div class="screen">
+              <div class="map"><div class="pin"></div></div>
+              <div class="sheet">
+                <div class="h1" style="font-size:18px">Where to?</div>
+                <div class="field"><b>Current · Bole</b></div>
+                <div class="field">Enter destination</div>
+                <div class="btn" style="margin-top:10px;opacity:.55">See ride options</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="frame">
+      <div class="label">F02 · Safety</div>
+      <section class="slide" id="f02">
+        <div class="slide-left">
+          <div class="eyebrow">Trust</div>
+          <h3>Safety on<br />every trip</h3>
+          <p>Verified drivers, live share, SOS and Call 112.</p>
+          <ul class="slide-list">
+            <li>Name · plate · rating</li>
+            <li>Trip share</li>
+            <li>SOS · Call 112</li>
+          </ul>
+          <div class="slide-brand"><span class="mark">J</span> joy ride</div>
+        </div>
+        <div class="slide-right">
+          <div class="ring"></div>
+          <div class="phone">
+            <div class="status"><span>9:41</span><span>●●●</span></div>
+            <div class="screen">
+              <div class="map"><div class="pin"></div></div>
+              <div class="sheet">
+                <p class="sub">Driver arriving · 3 min</p>
+                <div class="driver">
+                  <div class="avatar">DK</div>
+                  <div class="meta"><b>Dawit K.</b><span>AA-4521</span></div>
+                </div>
+                <div class="btn danger">SOS</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="frame">
+      <div class="label">F03 · Pay</div>
+      <section class="slide" id="f03">
+        <div class="slide-left">
+          <div class="eyebrow">Wallet</div>
+          <h3>Pay in ETB<br />your way</h3>
+          <p>TeleBirr and CBE Birr — cashless rides for Ethiopia.</p>
+          <ul class="slide-list">
+            <li>TeleBirr</li>
+            <li>CBE Birr</li>
+            <li>In-app top-up</li>
+          </ul>
+          <div class="slide-brand"><span class="mark">J</span> joy ride</div>
+        </div>
+        <div class="slide-right">
+          <div class="ring"></div>
+          <div class="phone">
+            <div class="status"><span>9:41</span><span>●●●</span></div>
+            <div class="screen pad">
+              <div class="logo"><span class="mark">J</span> joy ride</div>
+              <div class="h1">Wallet</div>
+              <div class="balance">ETB 420</div>
+              <div class="field"><b>TeleBirr · Linked</b></div>
+              <div class="field"><b>CBE Birr · Linked</b></div>
+              <div class="spacer"></div>
+              <div class="btn">Add money</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="frame">
+      <div class="label">F04 · Drive</div>
+      <section class="slide" id="f04">
+        <div class="slide-left">
+          <div class="eyebrow">Driver</div>
+          <h3>Drive and earn<br />your way</h3>
+          <p>Separate Driver app — KYC, jobs, TeleBirr cash out.</p>
+          <ul class="slide-list">
+            <li>100% of tips</li>
+            <li>License · insurance</li>
+            <li>Cash out TeleBirr</li>
+          </ul>
+          <div class="slide-brand"><span class="mark">J</span> joy ride</div>
+        </div>
+        <div class="slide-right">
+          <div class="ring"></div>
+          <div class="phone dark">
+            <div class="status"><span>9:41</span><span>●●●</span></div>
+            <div class="screen pad">
+              <div class="logo"><span class="mark">J</span> DRIVER</div>
+              <div class="online">● Online</div>
+              <div class="h1">Earnings</div>
+              <div class="balance">ETB 8,640</div>
+              <p class="sub">42 trips this week</p>
+              <div class="spacer"></div>
+              <div class="btn">Cash out</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <p class="foot">
+    Joy Ride joy3 Figma system · orange brand only ·
+    Import: open this page → html.to.design → Figma.
+    Old purple board retired for boss handoff.
+  </p>
+</body>
+</html>

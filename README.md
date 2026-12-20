@@ -21,8 +21,9 @@ Push to `main`. Actions builds with `base: /joy3/` and deploys to:
 
 Enable: Repo → Settings → Pages → Source: **GitHub Actions**
 
-## Feature designs (boss / Figma / Canva)
+## Figma design (new · joy3 orange)
 
-- `/boss-features.html` — 16:9 feature slides
-- `/figma-mobile.html` — full passenger + driver phone kit
-- `/media/features/*.png` — shareable PNGs
+- **`/figma-joy3.html`** — new design system (cover, tokens, passenger, driver, feature slides)
+- Colors: `#FF7F41` · `#F38031` · `#1A1919` (same as website — not the old purple kit)
+- Figma: open page → html.to.design → import frames
+- Canva: screenshot each frame
