@@ -44,7 +44,8 @@
     .sec h2 { font-size: 18px; font-weight: 800; }
     .sec p { color: #888; font-size: 13px; margin-top: 4px; }
     .board {
-      display: flex; gap: 28px; overflow-x: auto;
+      display: flex; flex-wrap: wrap; gap: 28px;
+      overflow: visible;
       padding: 14px 2px 36px; align-items: flex-start;
     }
     /* Full-frame export: stack every frame so screenshots are never cropped */
@@ -119,8 +120,15 @@
     .stat {
       border: 1px solid var(--line); border-radius: 12px; padding: 10px 8px; text-align: center;
     }
-    .stat b { display: block; font-size: 16px; font-weight: 800; }
-    .stat span { font-size: 9px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+    .stat b {
+      display: block; font-size: 16px; font-weight: 800; line-height: 1.2;
+      -webkit-font-smoothing: antialiased;
+    }
+    .stat span {
+      display: block; margin-top: 2px;
+      font-size: 9px; font-weight: 700; letter-spacing: .05em;
+      text-transform: uppercase; color: var(--muted); line-height: 1.2;
+    }
     .map {
       flex: 1; position: relative;
       background:

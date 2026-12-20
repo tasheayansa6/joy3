@@ -3,36 +3,141 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Joy Ride joy3 — Figma screenshots (orange only)</title>
+  <title>Joy Ride joy3 — Full Figma screenshots</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #111; color: #fff; margin: 0; padding: 32px; }
-    h1 { font-size: 24px; margin: 0 0 8px; }
-    p { color: #aaa; margin: 0 0 24px; line-height: 1.5; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0a0a0a;
+      color: #fff;
+      margin: 0;
+      padding: 28px 20px 64px;
+    }
+    h1 { font-size: 22px; margin: 0 0 8px; }
+    .note { font-size: 13px; color: #888; margin: 0 0 8px; line-height: 1.5; }
     a { color: #ff7f41; }
-    .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
-    figure { margin: 0; background: #1a1919; border-radius: 12px; overflow: hidden; border: 1px solid #333; }
-    img { width: 100%; display: block; background: #222; }
-    figcaption { padding: 12px 14px; font-size: 13px; font-weight: 600; }
-    .note { font-size: 13px; color: #888; margin-bottom: 20px; }
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+      max-width: 1280px;
+      margin: 28px auto 0;
+    }
+    figure {
+      margin: 0;
+      background: #111;
+      border: 1px solid #2a2a2a;
+      border-radius: 16px;
+      padding: 20px;
+      overflow: visible;
+    }
+    figcaption {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: #aaa;
+      margin: 0 0 14px;
+    }
+    /* Never crop — show the whole design */
+    a.shot {
+      display: block;
+      text-align: center;
+      line-height: 0;
+    }
+    img {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      background: #0a0a0a;
+      border-radius: 8px;
+    }
+    /* Phones stay readable; slides use full width */
+    img.phone { max-height: none; max-width: min(420px, 100%); }
+    img.slide { width: 100%; max-width: 1200px; }
   </style>
 </head>
 <body>
-  <h1>Figma screenshots · joy3 orange only</h1>
-  <p class="note">Full-frame exports (uncropped). Brand: <b style="color:#ff7f41">#FF7F41</b> · <b style="color:#f38031">#F38031</b> · #1A1919</p>
-  <p><a href="../../figma-final.html">Open final Figma board</a></p>
-  <div class="grid">
-    <figure><img src="final-00-cover.png" alt="Cover" /><figcaption>00 · Cover</figcaption></figure>
-    <figure><img src="final-p01-welcome.png" alt="Welcome" /><figcaption>P01 · Welcome</figcaption></figure>
-    <figure><img src="final-p02-home.png" alt="Home" /><figcaption>P02 · Home</figcaption></figure>
-    <figure><img src="final-p03-choose.png" alt="Choose ride" /><figcaption>P03 · Choose ride</figcaption></figure>
-    <figure><img src="final-p04-live.png" alt="Live trip" /><figcaption>P04 · Live trip</figcaption></figure>
-    <figure><img src="final-p05-wallet.png" alt="Wallet" /><figcaption>P05 · Wallet</figcaption></figure>
-    <figure><img src="final-d01-welcome.png" alt="Driver welcome" /><figcaption>D01 · Driver welcome</figcaption></figure>
-    <figure><img src="final-d02-earnings.png" alt="Earnings" /><figcaption>D02 · Earnings</figcaption></figure>
-    <figure><img src="final-f01-request.png" alt="Request" /><figcaption>F01 · Request</figcaption></figure>
-    <figure><img src="final-f02-safety.png" alt="Safety" /><figcaption>F02 · Safety</figcaption></figure>
-    <figure><img src="final-f03-pay.png" alt="Pay" /><figcaption>F03 · Pay</figcaption></figure>
-    <figure><img src="final-f04-driver.png" alt="Driver" /><figcaption>F04 · Driver</figcaption></figure>
+  <h1>Figma screenshots · full designs</h1>
+  <p class="note">Each image shows complete — no crop. Click any image to open full size. Brand: <b style="color:#ff7f41">#FF7F41</b> · <b style="color:#f38031">#F38031</b> · #1A1919</p>
+  <p class="note"><a href="../../figma-final.html?export=1">Open screenshot mode (stacked)</a> · <a href="../../figma-final.html">Open board</a></p>
+
+  <div class="list">
+    <figure>
+      <figcaption>00 · Cover</figcaption>
+      <a class="shot" href="final-00-cover.png" target="_blank" rel="noreferrer">
+        <img class="slide" src="final-00-cover.png" alt="Cover — full design" />
+      </a>
+    </figure>
+    <figure>
+      <figcaption>P01 · Welcome</figcaption>
+      <a class="shot" href="final-p01-welcome.png" target="_blank" rel="noreferrer">
+        <img class="phone" src="final-p01-welcome.png" alt="Welcome — full phone" />
+      </a>
+    </figure>
+    <figure>
+      <figcaption>P02 · Home</figcaption>
+      <a class="shot" href="final-p02-home.png" target="_blank" rel="noreferrer">
+        <img class="phone" src="final-p02-home.png" alt="Home — full phone" />
+      </a>
+    </figure>
+    <figure>
+      <figcaption>P03 · Choose ride</figcaption>
+      <a class="shot" href="final-p03-choose.png" target="_blank" rel="noreferrer">
+        <img class="phone" src="final-p03-choose.png" alt="Choose ride — full phone" />
+      </a>
+    </figure>
+    <figure>
+      <figcaption>P04 · Live trip</figcaption>
+      <a class="shot" href="final-p04-live.png" target="_blank" rel="noreferrer">
+        <img class="phone" src="final-p04-live.png" alt="Live trip — full phone" />
+      </a>
+    </figure>
+    <figure>
+      <figcaption>P05 · Wallet</figcaption>
+      <a class="shot" href="final-p05-wallet.png" target="_blank" rel="noreferrer">
+        <img class="phone" src="final-p05-wallet.png" alt="Wallet — full phone" />
+      </a>
+    </figure>
+    <figure>
+      <figcaption>D01 · Driver welcome</figcaption>
+      <a class="shot" href="final-d01-welcome.png" target="_blank" rel="noreferrer">
+        <img class="phone" src="final-d01-welcome.png" alt="Driver welcome — full phone" />
+      </a>
+    </figure>
+    <figure>
+      <figcaption>D02 · Earnings</figcaption>
+      <a class="shot" href="final-d02-earnings.png" target="_blank" rel="noreferrer">
+        <img class="phone" src="final-d02-earnings.png" alt="Earnings — full phone" />
+      </a>
+    </figure>
+    <figure>
+      <figcaption>F01 · Request</figcaption>
+      <a class="shot" href="final-f01-request.png" target="_blank" rel="noreferrer">
+        <img class="slide" src="final-f01-request.png" alt="Request slide — full" />
+      </a>
+    </figure>
+    <figure>
+      <figcaption>F02 · Safety</figcaption>
+      <a class="shot" href="final-f02-safety.png" target="_blank" rel="noreferrer">
+        <img class="slide" src="final-f02-safety.png" alt="Safety slide — full" />
+      </a>
+    </figure>
+    <figure>
+      <figcaption>F03 · Pay</figcaption>
+      <a class="shot" href="final-f03-pay.png" target="_blank" rel="noreferrer">
+        <img class="slide" src="final-f03-pay.png" alt="Pay slide — full" />
+      </a>
+    </figure>
+    <figure>
+      <figcaption>F04 · Driver</figcaption>
+      <a class="shot" href="final-f04-driver.png" target="_blank" rel="noreferrer">
+        <img class="slide" src="final-f04-driver.png" alt="Driver slide — full" />
+      </a>
+    </figure>
   </div>
 </body>
 </html>
