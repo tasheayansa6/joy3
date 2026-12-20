@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Joy Ride joy3 — Compare Figma Designs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --didi: #ff7f41;
+      --deep: #f38031;
+      --hot: #ff6400;
+      --night: #1a1919;
+      --ink: #333;
+      --soft: #666;
+      --muted: #858585;
+      --band: #f8f8f8;
+      --line: #ececec;
+      --ok: #2f9e44;
+      --danger: #eb4755;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Manrope, system-ui, sans-serif;
+      background: #0c0c0c;
+      color: #fff;
+      padding: 36px 28px 100px;
+    }
+    .wrap { max-width: 1480px; margin: 0 auto; }
+    .hero { margin-bottom: 36px; }
+    .hero h1 { font-size: 34px; font-weight: 800; letter-spacing: -0.045em; }
+    .hero p { margin-top: 10px; color: #aaa; font-size: 15px; line-height: 1.6; max-width: 760px; }
+    .nav {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px;
+    }
+    .nav a {
+      text-decoration: none;
+      color: #fff;
+      border: 1px solid #333;
+      background: #161616;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .nav a:hover { border-color: var(--didi); color: var(--didi); }
+    .pick {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 28px 0 48px;
+    }
+    @media (max-width: 980px) { .pick { grid-template-columns: 1fr; } }
+    .pick article {
+      border: 1px solid #2a2a2a;
+      background: #141414;
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .pick .tag {
+      font-size: 11px; font-weight: 800; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--didi);
+    }
+    .pick h2 { margin-top: 8px; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
+    .pick p { margin-top: 8px; color: #999; font-size: 13px; line-height: 1.55; }
+    .pick ul { margin-top: 12px; list-style: none; display: grid; gap: 6px; }
+    .pick li { font-size: 12px; color: #ccc; }
+    .pick li::before { content: "→ "; color: var(--didi); font-weight: 800; }
+
+    .dir { margin: 56px 0 18px; scroll-margin-top: 24px; }
+    .dir h2 { font-size: 20px; font-weight: 800; }
+    .dir p { color: #888; font-size: 13px; margin-top: 4px; }
+    .board {
+      display: flex; gap: 24px; overflow-x: auto;
+      padding: 16px 2px 36px; align-items: flex-start;
+    }
+    .frame { flex: 0 0 auto; }
+    .label {
+      font-size: 11px; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase; color: #777; margin: 0 0 10px 4px;
+    }
+
+    /* shared phone shell */
+    .phone {
+      width: 300px; height: 650px; border-radius: 34px;
+      border: 7px solid #080808; overflow: hidden; position: relative;
+      box-shadow: 0 22px 55px rgba(0,0,0,.5);
+    }
+    .status {
+      height: 34px; display: flex; align-items: flex-end; justify-content: space-between;
+      padding: 0 16px 5px; font-size: 10px; font-weight: 700;
+    }
+    .screen { height: calc(100% - 34px); display: flex; flex-direction: column; }
+    .pad { padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .btn {
+      height: 46px; border-radius: 999px; display: grid; place-items: center;
+      font-size: 13px; font-weight: 800; background: var(--didi); color: #fff;
+    }
+    .btn.ghost { background: transparent; border: 1.5px solid var(--line); color: var(--ink); }
+    .btn.danger { background: var(--danger); }
+    .spacer { flex: 1; }
+    .map {
+      flex: 1; position: relative;
+      background:
+        linear-gradient(#e8e4e1 1px, transparent 1px) 0 0 / 26px 26px,
+        linear-gradient(90deg, #e8e4e1 1px, transparent 1px) 0 0 / 26px 26px,
+        #f2efed;
+    }
+    .pin {
+      position: absolute; left: 52%; top: 40%; width: 12px; height: 12px;
+      border-radius: 50%; background: var(--didi); transform: translate(-50%,-50%);
+      box-shadow: 0 0 0 9px rgba(255,127,65,.22);
+    }
+    .sheet {
+      background: #fff; border-radius: 20px 20px 0 0; padding: 14px 14px 12px;
+      box-shadow: 0 -8px 28px rgba(0,0,0,.08);
+    }
+    .field {
+      background: var(--band); border-radius: 12px; padding: 11px 12px;
+      font-size: 12px; color: var(--muted); margin-top: 7px;
+    }
+    .field b { color: var(--ink); }
+    .h { font-size: 22px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.15; }
+    .sub { font-size: 12px; color: var(--soft); line-height: 1.45; }
+    .mark {
+      width: 22px; height: 22px; border-radius: 6px; background: var(--didi); color: #fff;
+      font-size: 11px; font-weight: 800; display: grid; place-items: center;
+    }
+    .logo { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 800; letter-spacing: -0.03em; color: var(--didi); }
+    .chips { display: flex; gap: 6px; margin: 8px 0; flex-wrap: wrap; }
+    .pill { border-radius: 999px; padding: 6px 10px; font-size: 10px; font-weight: 700; background: #fff0e8; color: var(--deep); }
+    .pill.on { background: var(--night); color: #fff; }
+    .ride {
+      border: 1px solid var(--line); border-radius: 12px; padding: 10px;
+      margin: 7px 0; display: flex; justify-content: space-between; align-items: center;
+    }
+    .ride.on { border-color: var(--didi); background: #fff7f2; }
+    .ride b { display: block; font-size: 12px; }
+    .ride span { font-size: 10px; color: var(--muted); }
+    .price { color: var(--didi); font-weight: 800; font-size: 13px; }
+    .avatar {
+      width: 36px; height: 36px; border-radius: 50%; background: var(--didi); color: #fff;
+      display: grid; place-items: center; font-size: 11px; font-weight: 800;
+    }
+    .row { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    /* ========== A · ORBIT (cinematic night) ========== */
+    .A .phone { background: var(--night); color: #fff; }
+    .A .status { color: #fff; }
+    .A .sub { color: #adadad; }
+    .A .field { background: rgba(255,255,255,.08); }
+    .A .field b { color: #fff; }
+    .A .btn.ghost { border-color: rgba(255,255,255,.25); color: #fff; }
+    .A .sheet { background: #252322; box-shadow: none; }
+    .A .map {
+      background:
+        linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px) 0 0 / 26px 26px,
+        linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px) 0 0 / 26px 26px,
+        #222;
+    }
+    .A .hero {
+      height: 120px; border-radius: 14px; padding: 12px; display: flex; align-items: flex-end;
+      font-size: 11px; font-weight: 700; color: #fff;
+      background: linear-gradient(145deg, #ff7f41, #c44a18);
+    }
+    .slideA {
+      width: 1100px; height: 618px; border-radius: 18px; border: 6px solid #080808;
+      background: var(--night); display: grid; grid-template-columns: 1fr 1fr; overflow: hidden;
+      position: relative;
+    }
+    .slideA .copy { padding: 48px 40px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+    .slideA .eyebrow { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--didi); }
+    .slideA h3 { font-size: 42px; font-weight: 800; letter-spacing: -0.045em; line-height: 1.05; }
+    .slideA p { color: #adadad; font-size: 15px; line-height: 1.55; max-width: 32ch; }
+    .slideA .visual {
+      display: grid; place-items: center; position: relative;
+      background: radial-gradient(circle at 55% 42%, rgba(255,127,65,.25), transparent 45%);
+    }
+    .slideA .ring {
+      position: absolute; width: 360px; aspect-ratio: 1; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.5);
+    }
+    .slideA .phone { width: 230px; height: 500px; z-index: 1; }
+
+    /* ========== B · CLARITY (white professional) ========== */
+    .B .phone { background: #fff; color: var(--ink); }
+    .B .status { color: var(--ink); background: #fff; }
+    .B .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 4px 4px 10px;
+    }
+    .B .topbar b { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
+    .B .rule { height: 1px; background: var(--line); margin: 0 -16px 8px; }
+    .B .hero {
+      height: 150px; border-radius: 0; margin: 0 -16px; padding: 16px;
+      display: flex; align-items: flex-end; color: #fff; font-size: 11px; font-weight: 700;
+      background:
+        linear-gradient(180deg, transparent, rgba(26,25,25,.55)),
+        linear-gradient(135deg, #ff7f41, #f38031);
+    }
+    .B .stat-row {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 4px;
+    }
+    .B .stat {
+      border: 1px solid var(--line); border-radius: 12px; padding: 10px 8px; text-align: center;
+    }
+    .B .stat b { display: block; font-size: 16px; font-weight: 800; color: var(--ink); }
+    .B .stat span { font-size: 9px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+    .slideB {
+      width: 1100px; height: 618px; border-radius: 18px; border: 6px solid #080808;
+      background: #fff; color: var(--ink); display: grid; grid-template-columns: 1.05fr .95fr;
+      overflow: hidden;
+    }
+    .slideB .copy {
+      padding: 48px 44px; display: flex; flex-direction: column; justify-content: center; gap: 14px;
+      border-right: 1px solid var(--line);
+    }
+    .slideB .eyebrow { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--didi); }
+    .slideB h3 { font-size: 40px; font-weight: 800; letter-spacing: -0.045em; line-height: 1.08; color: var(--ink); }
+    .slideB p { color: var(--soft); font-size: 15px; line-height: 1.55; max-width: 34ch; }
+    .slideB .bullets { list-style: none; display: grid; gap: 8px; }
+    .slideB .bullets li { font-size: 14px; font-weight: 600; display: flex; gap: 10px; align-items: center; }
+    .slideB .bullets li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--didi); }
+    .slideB .visual {
+      background: var(--band); display: grid; place-items: center;
+    }
+    .slideB .phone { width: 230px; height: 500px; }
+
+    /* ========== C · STUDIO (soft product, high clarity) ========== */
+    .C .phone { background: var(--band); color: var(--ink); }
+    .C .status { background: transparent; color: var(--ink); }
+    .C .panel {
+      background: #fff; border-radius: 18px; padding: 14px; border: 1px solid var(--line);
+    }
+    .C .accent-bar {
+      height: 4px; width: 40px; border-radius: 999px; background: var(--didi); margin-bottom: 10px;
+    }
+    .C .list-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 13px;
+    }
+    .C .list-item:last-child { border-bottom: 0; }
+    .C .badge {
+      font-size: 10px; font-weight: 800; padding: 4px 8px; border-radius: 999px;
+      background: #fff0e8; color: var(--deep);
+    }
+    .C .badge.ok { background: #e8f8f1; color: var(--ok); }
+    .slideC {
+      width: 1100px; height: 618px; border-radius: 18px; border: 6px solid #080808;
+      background: var(--band); color: var(--ink); display: grid;
+      grid-template-columns: .9fr 1.1fr; overflow: hidden;
+    }
+    .slideC .rail {
+      background: var(--night); color: #fff; padding: 48px 36px;
+      display: flex; flex-direction: column; justify-content: center; gap: 14px;
+    }
+    .slideC .eyebrow { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--didi); }
+    .slideC h3 { font-size: 36px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; }
+    .slideC p { color: #adadad; font-size: 14px; line-height: 1.55; }
+    .slideC .visual { display: grid; place-items: center; padding: 24px; }
+    .slideC .phone { width: 230px; height: 500px; background: #fff; }
+
+    .foot { margin-top: 20px; color: #666; font-size: 12px; line-height: 1.55; }
+    .foot a { color: var(--didi); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>Compare Figma designs · joy3</h1>
+      <p>
+        Three professional directions — same Joy Ride product, same orange brand (#FF7F41),
+        very different design systems. Pick the clearest for boss / Figma.
+      </p>
+      <div class="nav">
+        <a href="#A">A · Orbit</a>
+        <a href="#B">B · Clarity</a>
+        <a href="#C">C · Studio</a>
+        <a href="/figma-joy3.html">Current board</a>
+        <a href="/">← Site</a>
+      </div>
+    </div>
+
+    <div class="pick">
+      <article>
+        <div class="tag">Direction A</div>
+        <h2>Orbit</h2>
+        <p>Cinematic night + DiDi circle. Strong brand presence. Best if you want drama like the joy3 hero.</p>
+        <ul>
+          <li>Dark UI · orange glow</li>
+          <li>Circle motif</li>
+          <li>Marketing-first</li>
+        </ul>
+      </article>
+      <article>
+        <div class="tag">Direction B</div>
+        <h2>Clarity</h2>
+        <p>Clean white product UI. Maximum readability. Best if boss wants clear, modern app screens.</p>
+        <ul>
+          <li>White · sharp type</li>
+          <li>Orange only as accent</li>
+          <li>Most professional / clear</li>
+        </ul>
+      </article>
+      <article>
+        <div class="tag">Direction C</div>
+        <h2>Studio</h2>
+        <p>Soft band background + dark rail feature slides. Product-design density without clutter.</p>
+        <ul>
+          <li>Light panels · dark copy rail</li>
+          <li>Structured lists</li>
+          <li>Balanced for Figma handoff</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- ===================== A ===================== -->
+    <div class="dir" id="A">
+      <h2>A · Orbit — cinematic night</h2>
+      <p>Different feel: dark, branded, DiDi energy</p>
+    </div>
+    <div class="board A">
+      <div class="frame">
+        <div class="label">A · Welcome</div>
+        <div class="phone">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div class="screen pad">
+            <div class="logo"><span class="mark">J</span> joy ride</div>
+            <div class="hero">Passenger · Addis Ababa</div>
+            <div class="h">More than<br />a journey</div>
+            <p class="sub">Express · Comfort · Taxi. Pay with TeleBirr or CBE Birr.</p>
+            <div class="spacer"></div>
+            <div class="btn">Create account</div>
+            <div class="btn ghost">Sign in</div>
+          </div>
+        </div>
+      </div>
+      <div class="frame">
+        <div class="label">A · Live trip</div>
+        <div class="phone">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div class="screen">
+            <div class="map"><div class="pin"></div></div>
+            <div class="sheet">
+              <p class="sub">Driver arriving · 3 min</p>
+              <div class="row">
+                <div class="avatar">DK</div>
+                <div><b style="font-size:13px">Dawit K.</b><div class="sub">Corolla · AA-4521</div></div>
+              </div>
+              <div class="grid2">
+                <div class="btn ghost">Share</div>
+                <div class="btn danger">SOS</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="frame">
+        <div class="label">A · Feature slide</div>
+        <section class="slideA">
+          <div class="copy">
+            <div class="eyebrow">Passenger</div>
+            <h3>Request in<br />seconds</h3>
+            <p>Map, fare in ETB, confirm — built for Addis Ababa.</p>
+            <div class="logo" style="margin-top:18px"><span class="mark">J</span> joy ride</div>
+          </div>
+          <div class="visual">
+            <div class="ring"></div>
+            <div class="phone">
+              <div class="status"><span>9:41</span><span>●●●</span></div>
+              <div class="screen">
+                <div class="map"><div class="pin"></div></div>
+                <div class="sheet">
+                  <div class="h" style="font-size:18px">Where to?</div>
+                  <div class="field"><b>Current · Bole</b></div>
+                  <div class="btn" style="margin-top:10px;opacity:.6">See options</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ===================== B ===================== -->
+    <div class="dir" id="B">
+      <h2>B · Clarity — white professional</h2>
+      <p>Clearest for boss review · most “product app” look</p>
+    </div>
+    <div class="board B">
+      <div class="frame">
+        <div class="label">B · Welcome</div>
+        <div class="phone">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div class="screen pad">
+            <div class="topbar">
+              <div class="logo"><span class="mark">J</span> joy ride</div>
+              <span class="sub">EN</span>
+            </div>
+            <div class="hero">Addis Ababa</div>
+            <div class="rule"></div>
+            <div class="h">Your city.<br />Your ride.</div>
+            <p class="sub">Clear ETB fares. TeleBirr &amp; CBE Birr.</p>
+            <div class="stat-row">
+              <div class="stat"><b>4.9</b><span>Rating</span></div>
+              <div class="stat"><b>3m</b><span>ETA</span></div>
+              <div class="stat"><b>ETB</b><span>Fares</span></div>
+            </div>
+            <div class="spacer"></div>
+            <div class="btn">Get started</div>
+            <div class="btn ghost">I have an account</div>
+          </div>
+        </div>
+      </div>
+      <div class="frame">
+        <div class="label">B · Choose ride</div>
+        <div class="phone">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div class="screen">
+            <div class="map" style="flex:.5"><div class="pin"></div></div>
+            <div class="sheet">
+              <p class="sub">Bole → Airport · 12 min</p>
+              <div class="ride on"><div><b>Comfort</b><span>6 min away</span></div><div class="price">ETB 265</div></div>
+              <div class="ride"><div><b>Express</b><span>Everyday</span></div><div class="price">ETB 185</div></div>
+              <div class="ride"><div><b>Taxi</b><span>City</span></div><div class="price">ETB 210</div></div>
+              <div class="btn">Confirm Comfort</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="frame">
+        <div class="label">B · Feature slide</div>
+        <section class="slideB">
+          <div class="copy">
+            <div class="eyebrow">Safety</div>
+            <h3>Safety on<br />every trip</h3>
+            <p>Verified drivers, live trip share, SOS and Call 112 — easy to understand.</p>
+            <ul class="bullets">
+              <li>Driver name · plate · rating</li>
+              <li>Share live trip map</li>
+              <li>SOS · Call 112</li>
+            </ul>
+            <div class="logo" style="margin-top:10px"><span class="mark">J</span> joy ride</div>
+          </div>
+          <div class="visual">
+            <div class="phone">
+              <div class="status"><span>9:41</span><span>●●●</span></div>
+              <div class="screen">
+                <div class="map"><div class="pin"></div></div>
+                <div class="sheet">
+                  <p class="sub">Driver arriving · 3 min</p>
+                  <div class="row">
+                    <div class="avatar">DK</div>
+                    <div><b style="font-size:13px">Dawit K.</b><div class="sub">AA-4521 · 4.96</div></div>
+                  </div>
+                  <div class="btn danger">SOS</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ===================== C ===================== -->
+    <div class="dir" id="C">
+      <h2>C · Studio — soft product</h2>
+      <p>Balanced handoff style · dark rail + light panels</p>
+    </div>
+    <div class="board C">
+      <div class="frame">
+        <div class="label">C · Home</div>
+        <div class="phone">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div class="screen pad">
+            <div class="logo"><span class="mark">J</span> joy ride</div>
+            <div class="panel">
+              <div class="accent-bar"></div>
+              <div class="h" style="font-size:20px">Where to?</div>
+              <div class="field"><b>Current · Bole</b></div>
+              <div class="field">Enter destination</div>
+              <div class="chips"><span class="pill on">Now</span><span class="pill">Airport</span><span class="pill">Work</span></div>
+            </div>
+            <div class="panel" style="margin-top:4px">
+              <div class="list-item"><span>Express</span><span class="badge">ETB 185</span></div>
+              <div class="list-item"><span>Comfort</span><span class="badge">ETB 265</span></div>
+              <div class="list-item"><span>Taxi</span><span class="badge ok">Available</span></div>
+            </div>
+            <div class="spacer"></div>
+            <div class="btn">See ride options</div>
+          </div>
+        </div>
+      </div>
+      <div class="frame">
+        <div class="label">C · Wallet</div>
+        <div class="phone">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div class="screen pad">
+            <div class="logo"><span class="mark">J</span> joy ride</div>
+            <div class="panel">
+              <div class="accent-bar"></div>
+              <p class="sub">Available balance</p>
+              <div class="h">ETB 420.00</div>
+            </div>
+            <div class="panel">
+              <div class="list-item"><span>TeleBirr</span><span class="badge ok">Linked</span></div>
+              <div class="list-item"><span>CBE Birr</span><span class="badge ok">Linked</span></div>
+              <div class="list-item"><span>Cash</span><span class="badge">Optional</span></div>
+            </div>
+            <div class="spacer"></div>
+            <div class="btn">Add money</div>
+          </div>
+        </div>
+      </div>
+      <div class="frame">
+        <div class="label">C · Feature slide</div>
+        <section class="slideC">
+          <div class="rail">
+            <div class="eyebrow">Payments</div>
+            <h3>Pay in ETB<br />your way</h3>
+            <p>TeleBirr and CBE Birr — clear, cashless, local.</p>
+            <div class="logo" style="margin-top:12px"><span class="mark">J</span> joy ride</div>
+          </div>
+          <div class="visual">
+            <div class="phone">
+              <div class="status"><span>9:41</span><span>●●●</span></div>
+              <div class="screen pad">
+                <div class="logo"><span class="mark">J</span> joy ride</div>
+                <div class="panel">
+                  <div class="accent-bar"></div>
+                  <div class="h">Wallet</div>
+                  <div class="h" style="font-size:28px;margin-top:6px">ETB 420</div>
+                </div>
+                <div class="panel">
+                  <div class="list-item"><span>TeleBirr</span><span class="badge ok">Linked</span></div>
+                  <div class="list-item"><span>CBE Birr</span><span class="badge ok">Linked</span></div>
+                </div>
+                <div class="spacer"></div>
+                <div class="btn">Add money</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <p class="foot">
+      Tell me which wins: <b>A Orbit</b>, <b>B Clarity</b>, or <b>C Studio</b> — I’ll expand that one into the full Figma kit and retire the others.<br />
+      Live: <a href="https://tasheayansa6.github.io/joy3/figma-compare.html">tasheayansa6.github.io/joy3/figma-compare.html</a>
+    </p>
+  </div>
+</body>
+</html>

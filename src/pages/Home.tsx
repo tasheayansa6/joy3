@@ -524,25 +524,27 @@ export function Home() {
 
         <section id="apps" className="bg-band py-16 sm:py-20">
           <div className="shell text-center">
-            <h2 className="didi-section-title dark inline-block">New Figma design</h2>
+            <h2 className="didi-section-title dark inline-block">Compare Figma designs</h2>
             <p className="mx-auto mt-6 max-w-lg text-[15px] leading-7 text-ink-soft">
-              New joy3 system — orange brand, DiDi circle motif, passenger + driver phones + feature slides. Different
-              from the old purple kit. Import with html.to.design or screenshot into Canva.
+              Three professional directions — Orbit, Clarity, Studio — same joy3 orange brand. Compare and pick the
+              clearest for Figma / boss.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
-                href={`${import.meta.env.BASE_URL}figma-joy3.html`}
+                href={`${import.meta.env.BASE_URL}figma-compare.html`}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex h-12 items-center rounded-full bg-didi px-7 text-[15px] font-bold text-white hover:bg-didi-deep"
               >
-                Open Figma board
+                Compare designs
               </a>
               <a
-                href="#passenger"
+                href={`${import.meta.env.BASE_URL}figma-joy3.html`}
+                target="_blank"
+                rel="noreferrer"
                 className="inline-flex h-12 items-center rounded-full border border-line-2 bg-surface px-7 text-[15px] font-bold text-ink"
               >
-                App screens here
+                Orbit board
               </a>
             </div>
           </div>
@@ -604,8 +606,8 @@ export function Home() {
                 </a>
               </li>
               <li>
-                <a href={`${import.meta.env.BASE_URL}figma-joy3.html`} className="text-[13px] hover:text-didi">
-                  Figma design
+                <a href={`${import.meta.env.BASE_URL}figma-compare.html`} className="text-[13px] hover:text-didi">
+                  Compare Figma
                 </a>
               </li>
             </ul>
